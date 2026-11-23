@@ -1,0 +1,88 @@
+{
+  "width": 960,
+  "height": 540,
+  "flightBounds": {
+    "left": 14,
+    "top": 14,
+    "right": 946,
+    "bottom": 526
+  },
+  "windArea": {
+    "left": 200,
+    "top": 200,
+    "right": 400,
+    "bottom": 280
+  },
+  "speed": 130,
+  "acceleration": 620,
+  "windSpeed": 0,
+  "landingRadius": 14,
+  "windEnterSteps": 6,
+  "windLeaveSteps": 9,
+  "searchInDark": true,
+  "layoutRevision": 2,
+  "mothStart": {
+    "x": 90,
+    "y": 400
+  },
+  "exit": {
+    "x": 912,
+    "y": 144
+  },
+  "moonArea": {
+    "left": 790,
+    "top": 60,
+    "right": 960,
+    "bottom": 224
+  },
+  "edgePassage": true,
+  "lights": [
+    {
+      "type": "ordinary",
+      "position": {
+        "x": 212,
+        "y": 324
+      },
+      "range": 252
+    },
+    {
+      "type": "ordinary",
+      "position": {
+        "x": 220,
+        "y": 128
+      },
+      "range": 256
+    },
+    {
+      "type": "ordinary",
+      "position": {
+        "x": 800,
+        "y": 144
+      },
+      "range": 648
+    }
+  ],
+  "walls": [
+    {
+      "left": 440,
+      "top": 228,
+      "right": 492,
+      "bottom": 526
+    }
+  ],
+  "collectible": {
+    "x": 220,
+    "y": 192
+  },
+  "parSeconds": 18,
+  "demoFrom": 180,
+  "demoTo": 337,
+  "demoSteps": [
+    0,
+    80
+  ],
+  "demoLights": [
+    1,
+    3
+  ]
+}

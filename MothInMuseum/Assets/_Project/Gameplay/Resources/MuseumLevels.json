@@ -1,0 +1,418 @@
+{
+  "levels": [
+    {
+      "name": "Зал минералов",
+      "englishName": "Mineral Hall",
+      "backdrop": "MineralHall",
+      "layout": {
+        "width": 960,
+        "height": 540,
+        "flightBounds": {
+          "left": 14,
+          "top": 14,
+          "right": 946,
+          "bottom": 526
+        },
+        "windArea": {
+          "left": 200,
+          "top": 200,
+          "right": 400,
+          "bottom": 280
+        },
+        "speed": 130,
+        "acceleration": 620,
+        "windSpeed": 0,
+        "landingRadius": 14,
+        "windEnterSteps": 6,
+        "windLeaveSteps": 9,
+        "searchInDark": true,
+        "layoutRevision": 2,
+        "mothStart": {
+          "x": 862,
+          "y": 444
+        },
+        "exit": {
+          "x": 176,
+          "y": 38
+        },
+        "moonArea": {
+          "left": 110,
+          "top": 14,
+          "right": 232,
+          "bottom": 126
+        },
+        "edgePassage": true,
+        "passageTop": true,
+        "lights": [
+          {
+            "type": "ordinary",
+            "position": {
+              "x": 750,
+              "y": 430
+            },
+            "range": 236
+          },
+          {
+            "type": "timed",
+            "position": {
+              "x": 430,
+              "y": 360
+            },
+            "duration": 4.5,
+            "range": 0
+          },
+          {
+            "type": "ordinary",
+            "position": {
+              "x": 176,
+              "y": 98
+            },
+            "range": 398
+          },
+          {
+            "type": "ordinary",
+            "position": {
+              "x": 440,
+              "y": 278
+            },
+            "range": 296
+          }
+        ],
+        "collectible": {
+          "x": 500,
+          "y": 328
+        },
+        "parSeconds": 20,
+        "demoFrom": 160,
+        "demoTo": 315,
+        "demoSteps": [
+          0,
+          65,
+          260
+        ],
+        "demoLights": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "name": "Галерея теней",
+      "englishName": "Shadow Gallery",
+      "backdrop": "ShadowGallery",
+      "layout": {
+        "width": 960,
+        "height": 540,
+        "flightBounds": {
+          "left": 14,
+          "top": 14,
+          "right": 946,
+          "bottom": 526
+        },
+        "windArea": {
+          "left": 194,
+          "top": 144,
+          "right": 896,
+          "bottom": 344
+        },
+        "speed": 130,
+        "acceleration": 620,
+        "windSpeed": 156,
+        "landingRadius": 14,
+        "windEnterSteps": 6,
+        "windLeaveSteps": 9,
+        "searchInDark": true,
+        "layoutRevision": 2,
+        "mothStart": {
+          "x": 888,
+          "y": 428
+        },
+        "exit": {
+          "x": 34,
+          "y": 450
+        },
+        "moonArea": {
+          "left": 14,
+          "top": 396,
+          "right": 170,
+          "bottom": 502
+        },
+        "edgePassage": true,
+        "passageLeft": true,
+        "walls": [
+          {
+            "left": 430,
+            "top": 244,
+            "right": 466,
+            "bottom": 408
+          }
+        ],
+        "lights": [
+          {
+            "type": "ordinary",
+            "position": {
+              "x": 696,
+              "y": 122
+            },
+            "range": 392
+          },
+          {
+            "type": "ordinary",
+            "position": {
+              "x": 354,
+              "y": 298
+            },
+            "range": 382
+          },
+          {
+            "type": "spotlight",
+            "position": {
+              "x": 154,
+              "y": 450
+            },
+            "angle": 26,
+            "range": 340,
+            "axis": {
+              "x": 0.5735764363510462,
+              "y": -0.8191520442889918
+            }
+          },
+          {
+            "type": "ordinary",
+            "position": {
+              "x": 236,
+              "y": 130
+            },
+            "range": 278
+          }
+        ],
+        "collectible": {
+          "x": 278,
+          "y": 224
+        },
+        "parSeconds": 24,
+        "demoFrom": 128,
+        "demoTo": 305,
+        "demoSteps": [
+          0,
+          140,
+          275
+        ],
+        "demoLights": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "name": "Архив",
+      "englishName": "Archive",
+      "backdrop": "MuseumArchive",
+      "layout": {
+        "width": 960,
+        "height": 540,
+        "flightBounds": {
+          "left": 14,
+          "top": 14,
+          "right": 946,
+          "bottom": 526
+        },
+        "windArea": {
+          "left": 200,
+          "top": 200,
+          "right": 400,
+          "bottom": 280
+        },
+        "speed": 130,
+        "acceleration": 620,
+        "windSpeed": 0,
+        "landingRadius": 14,
+        "windEnterSteps": 6,
+        "windLeaveSteps": 9,
+        "searchInDark": true,
+        "layoutRevision": 2,
+        "mothStart": {
+          "x": 84,
+          "y": 422
+        },
+        "exit": {
+          "x": 914,
+          "y": 344
+        },
+        "moonArea": {
+          "left": 834,
+          "top": 292,
+          "right": 960,
+          "bottom": 414
+        },
+        "edgePassage": true,
+        "lights": [
+          {
+            "type": "ordinary",
+            "position": {
+              "x": 212,
+              "y": 364
+            },
+            "range": 244
+          },
+          {
+            "type": "timed",
+            "position": {
+              "x": 547,
+              "y": 214
+            },
+            "duration": 7,
+            "range": 0,
+            "travel": {
+              "x": 203,
+              "y": 0
+            },
+            "period": 540
+          },
+          {
+            "type": "spotlight",
+            "position": {
+              "x": 858,
+              "y": 344
+            },
+            "angle": 26,
+            "range": 328,
+            "axis": {
+              "x": -0.848048096156426,
+              "y": -0.5299192642332049
+            }
+          }
+        ],
+        "collectible": {
+          "x": 704,
+          "y": 214
+        },
+        "parSeconds": 22,
+        "demoFrom": 120,
+        "demoTo": 294,
+        "demoSteps": [
+          0,
+          78,
+          265
+        ],
+        "demoLights": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "name": "Лунный зал",
+      "englishName": "Moonlit Hall",
+      "backdrop": "MoonHall",
+      "layout": {
+        "width": 960,
+        "height": 540,
+        "flightBounds": {
+          "left": 14,
+          "top": 14,
+          "right": 946,
+          "bottom": 526
+        },
+        "windArea": {
+          "left": 184,
+          "top": 230,
+          "right": 868,
+          "bottom": 394
+        },
+        "speed": 130,
+        "acceleration": 620,
+        "windSpeed": 156,
+        "landingRadius": 14,
+        "windEnterSteps": 6,
+        "windLeaveSteps": 9,
+        "searchInDark": true,
+        "layoutRevision": 2,
+        "mothStart": {
+          "x": 890,
+          "y": 448
+        },
+        "exit": {
+          "x": 920,
+          "y": 90
+        },
+        "moonArea": {
+          "left": 832,
+          "top": 46,
+          "right": 960,
+          "bottom": 114
+        },
+        "walls": [
+          {
+            "left": 458,
+            "top": 304,
+            "right": 496,
+            "bottom": 450
+          }
+        ],
+        "lights": [
+          {
+            "type": "ordinary",
+            "position": {
+              "x": 704,
+              "y": 220
+            },
+            "range": 350
+          },
+          {
+            "type": "ordinary",
+            "position": {
+              "x": 348,
+              "y": 358
+            },
+            "range": 400
+          },
+          {
+            "type": "timed",
+            "position": {
+              "x": 526,
+              "y": 150
+            },
+            "duration": 8,
+            "range": 296,
+            "travel": {
+              "x": 350,
+              "y": 0
+            },
+            "period": 660
+          },
+          {
+            "type": "timed",
+            "position": {
+              "x": 230,
+              "y": 218
+            },
+            "duration": 3.4,
+            "range": 200
+          },
+          {
+            "type": "spotlight",
+            "position": {
+              "x": 854,
+              "y": 78
+            },
+            "angle": 21,
+            "range": 308,
+            "axis": {
+              "x": -0.9702957262759965,
+              "y": 0.24192189559966773
+            }
+          }
+        ],
+        "collectible": {
+          "x": 192,
+          "y": 180
+        },
+        "parSeconds": 30
+      }
+    }
+  ]
+}

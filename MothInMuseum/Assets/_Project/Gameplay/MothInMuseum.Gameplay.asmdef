@@ -1,0 +1,5 @@
+{
+  "name": "MothInMuseum.Gameplay",
+  "rootNamespace": "MothInMuseum.Gameplay",
+  "references": ["MothInMuseum.Core", "Unity.InputSystem"]
+}

@@ -1,0 +1,19 @@
+{
+  "image": "../../MothInMuseum/Assets/_Project/Gameplay/Resources/Slice/MothAnimation.png",
+  "frameWidth": 224,
+  "frameHeight": 192,
+  "columns": 2,
+  "rows": 2,
+  "pivot": {"x": 156, "y": 105},
+  "coordinateOrigin": "top-left",
+  "frames": [
+    {"name": "wings-up", "x": 0, "y": 0, "w": 224, "h": 192},
+    {"name": "mid-stroke", "x": 224, "y": 0, "w": 224, "h": 192},
+    {"name": "wings-down", "x": 0, "y": 192, "w": 224, "h": 192},
+    {"name": "folded", "x": 224, "y": 192, "w": 224, "h": 192}
+  ],
+  "animations": {
+    "flight": {"frames": [0, 1, 2, 1], "fps": 15, "loop": true},
+    "idle": {"frames": [1, 0, 1, 2, 1, 3], "fps": 12, "loop": true}
+  }
+}

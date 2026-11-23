@@ -1,0 +1,73 @@
+{
+  "levels": [
+    {
+      "name": "Зал минералов", "englishName": "Mineral Hall", "backdrop": "MineralHall",
+      "layout": {
+        "width": 960, "height": 540,
+        "flightBounds": { "left": 14, "top": 14, "right": 946, "bottom": 526 },
+        "windArea": { "left": 300, "top": 145, "right": 650, "bottom": 240 },
+        "moonArea": { "left": 770, "top": 140, "right": 960, "bottom": 310 },
+        "mothStart": { "x": 145, "y": 190 }, "lamp1": { "x": 325, "y": 280 },
+        "lamp2": { "x": 355, "y": 475 }, "lamp3": { "x": 820, "y": 190 }, "exit": { "x": 912, "y": 240 },
+        "litAtStart": 4, "speed": 130, "acceleration": 620, "timerSeconds": 4,
+        "beamRange": 562, "beamHalfAngle": 35, "windSpeed": 185, "landingRadius": 14,
+        "windEnterSteps": 6, "windLeaveSteps": 9,
+        "searchInDark": true, "ordinaryRange": 285, "edgePassage": true, "mirror": true,
+        "collectible": { "x": 430, "y": 431 }, "parSeconds": 20,
+        "glassPanels": [{ "left": 485, "top": 144, "right": 504, "bottom": 268 }]
+      }
+    },
+    {
+      "name": "Галерея теней", "englishName": "Shadow Gallery", "backdrop": "ShadowGallery",
+      "layout": {
+        "width": 960, "height": 540,
+        "flightBounds": { "left": 14, "top": 14, "right": 946, "bottom": 526 },
+        "windArea": { "left": 320, "top": 308, "right": 670, "bottom": 410 },
+        "moonArea": { "left": 748, "top": 14, "right": 938, "bottom": 129 },
+        "mothStart": { "x": 145, "y": 409 }, "lamp1": { "x": 340, "y": 390 },
+        "lamp2": { "x": 420, "y": 78 }, "lamp3": { "x": 800, "y": 87 }, "exit": { "x": 823, "y": 45 },
+        "litAtStart": 0, "speed": 130, "acceleration": 620, "timerSeconds": 4.8,
+        "beamRange": 540, "beamHalfAngle": 28, "beamAxis": { "x": -0.743, "y": 0.669 },
+        "windSpeed": 0, "landingRadius": 14, "windEnterSteps": 6, "windLeaveSteps": 9,
+        "searchInDark": true, "ordinaryRange": 349, "edgePassage": true, "passageTop": true,
+        "shutterOpenSteps": 243, "shutterClosedSteps": 78,
+        "collectible": { "x": 389, "y": 198 }, "parSeconds": 22
+      }
+    },
+    {
+      "name": "Архив", "englishName": "Archive", "backdrop": "MuseumArchive",
+      "layout": {
+        "width": 960, "height": 540,
+        "flightBounds": { "left": 14, "top": 14, "right": 946, "bottom": 526 },
+        "windArea": { "left": 325, "top": 132, "right": 663, "bottom": 266 },
+        "moonArea": { "left": 770, "top": 200, "right": 960, "bottom": 390 },
+        "mothStart": { "x": 112, "y": 338 }, "lamp1": { "x": 243, "y": 321 },
+        "lamp2": { "x": 505, "y": 206 }, "lamp3": { "x": 830, "y": 274 }, "exit": { "x": 912, "y": 274 },
+        "litAtStart": 4, "speed": 130, "acceleration": 620, "timerSeconds": 5.2,
+        "beamRange": 383, "beamHalfAngle": 34, "windSpeed": 0, "landingRadius": 14,
+        "windEnterSteps": 6, "windLeaveSteps": 9,
+        "searchInDark": true, "ordinaryRange": 310, "edgePassage": true,
+        "timedTravel": { "x": 140, "y": 0 }, "timedPeriodSteps": 490,
+        "collectible": { "x": 607, "y": 206 }, "parSeconds": 24
+      }
+    },
+    {
+      "name": "Лунный зал", "englishName": "Moonlit Hall", "backdrop": "MoonHall",
+      "layout": {
+        "width": 960, "height": 540,
+        "flightBounds": { "left": 14, "top": 14, "right": 946, "bottom": 526 },
+        "windArea": { "left": 310, "top": 307, "right": 704, "bottom": 425 },
+        "moonArea": { "left": 780, "top": 225, "right": 960, "bottom": 420 },
+        "mothStart": { "x": 125, "y": 400 }, "lamp1": { "x": 348, "y": 258 },
+        "lamp2": { "x": 379, "y": 75 }, "lamp3": { "x": 835, "y": 365 }, "exit": { "x": 912, "y": 308 },
+        "litAtStart": 0, "speed": 130, "acceleration": 620, "timerSeconds": 2.1,
+        "beamRange": 537, "beamHalfAngle": 35, "windSpeed": 185, "landingRadius": 14,
+        "windEnterSteps": 6, "windLeaveSteps": 9,
+        "searchInDark": true, "ordinaryRange": 305,
+        "glassPanels": [{ "left": 479, "top": 239, "right": 500, "bottom": 438 }, { "left": 660, "top": 339, "right": 677, "bottom": 471 }],
+        "shutterOpenSteps": 265, "shutterClosedSteps": 105,
+        "collectible": { "x": 550, "y": 206 }, "parSeconds": 26
+      }
+    }
+  ]
+}
