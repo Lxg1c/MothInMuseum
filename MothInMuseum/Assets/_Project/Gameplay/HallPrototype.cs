@@ -42,6 +42,7 @@ namespace MothInMuseum.Gameplay
         private float _effectsVolume;
         private int _seenLessons;
         private bool _lessonOpen;
+        private string _focusBeforeSettings;
         private bool _focused = true;
         private bool _skipDepartureFrame;
         private double _accumulator;
@@ -127,6 +128,9 @@ namespace MothInMuseum.Gameplay
             if (_root == root && _uiVersion == version) return;
 
             _root = root;
+#if UNITY_WEBGL && !UNITY_EDITOR
+            _root.style.unityFontDefinition = FontDefinition.FromFont(Resources.Load<Font>("WebFonts/Inter-Regular"));
+#endif
             _uiVersion = version;
             ShowCurrentScreen();
         }
@@ -138,12 +142,12 @@ namespace MothInMuseum.Gameplay
             _root.Clear();
             _root.RemoveFromClassList("prototype");
             _view = null;
-            if (_simulation != null)
+            if (_simulation != null && _screen != MuseumScreen.Settings)
             {
                 var level = _levels[_level - 1];
                 System.Action next = _level < _levels.Length ? () => EnterLevel(_level + 1) : null;
-                _view = new HallView(_root, level, _text, QueueLamp, TogglePause, ShowMenu, next);
-                _view.Render(_simulation);
+                _view = new HallView(_root, level, _text, QueueLamp, TogglePause, ShowMenu, next, onSettings: ShowSettings);
+                _view.Render(_simulation, focusSettings);
                 if (_lessonOpen)
                 {
                     _view.SetLessonOpen(true);
@@ -152,19 +156,20 @@ namespace MothInMuseum.Gameplay
                 return;
             }
 
-            MuseumMenuView.Build(_root, _levels, _progress, _text, _screen, Continue, EnterLevel, ShowMenu,
-                ShowSettings, Quit, ChangeLanguage, _musicVolume, SetMusicVolume, _effectsVolume, SetEffectsVolume, focusSettings);
+            System.Action back = _screen == MuseumScreen.Settings ? CloseSettings : ShowMenu;
+            System.Action restart = _simulation?.State == AttemptState.Paused ? RestartLevel : null;
+            MuseumMenuView.Build(_root, _levels, _progress, _text, _screen, Continue, EnterLevel, back,
+                ShowSettings, Quit, ChangeLanguage, _musicVolume, SetMusicVolume, _effectsVolume, SetEffectsVolume,
+                focusSettings, restart);
         }
 
         private void ShowMenu()
         {
-            var returningFromSettings = _screen == MuseumScreen.Settings;
             _simulation = null;
             _lessonOpen = false;
-            if (returningFromSettings && _audio != null) PlayerPrefs.Save();
             _screen = MuseumScreen.Title;
             ResetInput();
-            ShowCurrentScreen(returningFromSettings);
+            ShowCurrentScreen();
         }
 
         private void Continue()
@@ -182,8 +187,24 @@ namespace MothInMuseum.Gameplay
 
         private void ShowSettings()
         {
+            _focusBeforeSettings = _view?.LastFocusedControlName;
             _screen = MuseumScreen.Settings;
             ShowCurrentScreen();
+        }
+
+        private void CloseSettings()
+        {
+            var previousFocus = _focusBeforeSettings;
+            LeaveSettings();
+            ShowCurrentScreen(focusSettings: true);
+            if (_view != null) _view.LastFocusedControlName = previousFocus;
+        }
+
+        private void LeaveSettings()
+        {
+            if (_audio != null) PlayerPrefs.Save();
+            _focusBeforeSettings = null;
+            _screen = MuseumScreen.Title;
         }
 
         private void ChangeLanguage(bool english)
@@ -288,6 +309,12 @@ namespace MothInMuseum.Gameplay
         private void Update()
         {
             if (!Application.IsPlaying(gameObject) || !_focused || _lessonOpen) return;
+            if (_screen == MuseumScreen.Settings)
+            {
+                if (Keyboard.current?.escapeKey.wasPressedThisFrame == true) CloseSettings();
+                return;
+            }
+
             if (_simulation == null)
             {
                 if (_screen != MuseumScreen.Title && Keyboard.current?.escapeKey.wasPressedThisFrame == true) ShowMenu();
@@ -334,9 +361,7 @@ namespace MothInMuseum.Gameplay
             }
             if (keyboard.rKey.wasPressedThisFrame && _simulation.State == AttemptState.Flying)
             {
-                _simulation.Restart();
-                ResetInput();
-                _view?.Render(_simulation);
+                RestartLevel();
                 return true;
             }
 
@@ -347,6 +372,21 @@ namespace MothInMuseum.Gameplay
                     keyboard[(Key)((int)Key.Numpad1 + index)].wasPressedThisFrame) QueueLamp(index);
             }
             return false;
+        }
+
+        private void RestartLevel()
+        {
+            _simulation.Restart();
+            ResetInput();
+            if (_screen == MuseumScreen.Settings)
+            {
+                LeaveSettings();
+                ShowCurrentScreen();
+                _view?.FocusFirstLamp();
+                return;
+            }
+
+            _view?.Render(_simulation);
         }
 
         private void QueueLamp(int index)

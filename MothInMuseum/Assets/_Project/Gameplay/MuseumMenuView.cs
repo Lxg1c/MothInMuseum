@@ -14,13 +14,14 @@ namespace MothInMuseum.Gameplay
         public static void Build(VisualElement root, MuseumLevel[] levels, MuseumProgress progress,
             MuseumText text, MuseumScreen screen, Action onContinue, Action<int> onEnter, Action onBack,
             Action onSettings, Action onExit, Action<bool> onLanguage, float music, Action<float> onMusic,
-            float effects, Action<float> onEffects, bool focusSettings = false)
+            float effects, Action<float> onEffects, bool focusSettings = false, Action onRestart = null)
         {
             var menu = new VisualElement();
             menu.AddToClassList("museum-menu");
             menu.EnableInClassList("title-screen", screen == MuseumScreen.Title);
             menu.EnableInClassList("subpage-screen", screen != MuseumScreen.Title);
             menu.EnableInClassList("levels-screen", screen == MuseumScreen.Levels);
+            menu.EnableInClassList("settings-screen", screen == MuseumScreen.Settings);
             root.Add(menu);
             var backdrop = new Image
             {
@@ -36,6 +37,19 @@ namespace MothInMuseum.Gameplay
             menu.Add(moth);
             var stageShade = new MenuShade();
             menu.Add(stageShade);
+
+            if (screen == MuseumScreen.Settings)
+            {
+                var header = new VisualElement();
+                header.AddToClassList("settings-header");
+                var back = Button("←", onBack, "settings-back");
+                back.tooltip = $"{text.Get("back")} (Esc)";
+                header.Add(back);
+                var title = RowLabel(text.Get("settings"), "selector-title");
+                ApplyHeadingFont(title);
+                header.Add(title);
+                menu.Add(header);
+            }
 
             var content = new ScrollView(ScrollViewMode.Vertical)
             {
@@ -59,18 +73,21 @@ namespace MothInMuseum.Gameplay
                 return;
             }
 
-            var title = RowLabel(text.Get(screen == MuseumScreen.Levels ? "halls" : "settings"), "selector-title");
-            ApplyHeadingFont(title);
-            content.Add(title);
-
             switch (screen)
             {
                 case MuseumScreen.Levels:
+                    var title = RowLabel(text.Get("halls"), "selector-title");
+                    ApplyHeadingFont(title);
+                    content.Add(title);
                     AddLevels(content, levels, progress, text, onEnter, onBack);
                     break;
                 case MuseumScreen.Settings:
                     AddSettings(content, text, onLanguage, music, onMusic, effects, onEffects);
-                    content.Add(Button(text.Get("back"), onBack, "menu-back"));
+                    if (onRestart != null)
+                        content.Add(Button(text.Get("restart"), onRestart, "settings-action"));
+                    var quit = Button(text.Get("exit"), onExit, "settings-action");
+                    quit.AddToClassList("settings-quit");
+                    content.Add(quit);
                     break;
             }
         }
@@ -115,7 +132,11 @@ namespace MothInMuseum.Gameplay
 
         internal static void ApplyHeadingFont(Label label)
         {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            if (_titleFont == null) _titleFont = Resources.Load<Font>("WebFonts/PT_Serif-Web-Regular");
+#else
             if (_titleFont == null) _titleFont = Font.CreateDynamicFontFromOSFont("Georgia", 80);
+#endif
             if (_titleFont != null) label.style.unityFontDefinition = FontDefinition.FromFont(_titleFont);
         }
 

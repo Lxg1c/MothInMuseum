@@ -35,6 +35,18 @@
     align-items: center;
 }
 
+.hall-restart-hint {
+    position: absolute;
+    right: 24px;
+    bottom: 16px;
+    margin: 0;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background-color: rgba(16, 21, 34, 0.94);
+    color: #f8eccf;
+    font-size: 16px;
+}
+
 #title {
     font-size: 36px;
     color: #fff0d7;
@@ -441,6 +453,25 @@
     width: 70%;
 }
 
+.museum-menu.settings-screen {
+    justify-content: flex-start;
+}
+
+.settings-header {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+    padding: 24px 6% 0 8%;
+    margin-bottom: 20px;
+}
+
+.settings-header .selector-title {
+    flex-shrink: 1;
+    min-width: 0;
+    margin: 0;
+}
+
 .menu-title, .selector-title {
     margin-left: 0;
     margin-right: 0;
@@ -703,10 +734,47 @@
     min-height: 48px;
 }
 
-.museum-menu .menu-back {
+.museum-menu .settings-back {
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    margin-right: 16px;
+    padding: 0;
+    font-size: 30px;
+}
+
+.museum-menu .settings-back:focus {
+    border-color: #b2dcea;
+    border-width: 3px;
+}
+
+.museum-menu .settings-back:active {
+    background-color: #172437;
+}
+
+.museum-menu .settings-action, .volume-field {
+    width: 100%;
+    max-width: 520px;
+}
+
+.museum-menu .settings-action {
     margin-top: 8px;
     align-self: flex-start;
+    min-height: 56px;
+    font-size: 18px;
+    white-space: normal;
 }
+
+.museum-menu .settings-action:focus {
+    border-color: #b2dcea;
+    border-width: 2px;
+}
+
+.museum-menu .settings-quit {
+    margin-top: 20px;
+    margin-bottom: 8px;
+}
+
 .menu-moth, .room-fade, .glass-tooltip {
     position: absolute;
 }
@@ -742,6 +810,10 @@
     padding-left: 6%;
 }
 
+.menu-compact .settings-header {
+    padding-left: 6%;
+}
+
 .menu-compact .selector-title {
     font-size: 38px;
 }
@@ -764,6 +836,14 @@
     padding-bottom: 4%;
 }
 
+.settings-screen .menu-content,
+.menu-short.settings-screen .menu-content {
+    flex-shrink: 1;
+    min-height: 0;
+    padding-top: 0;
+    padding-bottom: 16px;
+}
+
 .menu-short .menu-goal {
     font-size: 16px;
     margin-bottom: 12px;
@@ -781,7 +861,9 @@
 
 .museum-menu .menu-language {
     margin-right: 8px;
-    min-width: 84px;
+    min-width: 112px;
+    min-height: 52px;
+    font-size: 18px;
 }
 
 .museum-menu .current-language {
@@ -792,17 +874,19 @@
 .setting-label, .volume-number {
     color: #f9ecd1;
     margin-left: 0;
-    font-size: 15px;
+    font-size: 18px;
 }
 
 .volume-field {
-    width: 100%;
-    max-width: 400px;
     margin-bottom: 12px;
 }
 
 .volume-caption {
     justify-content: space-between;
+}
+
+.volume-field .unity-base-slider {
+    min-height: 32px;
 }
 
 .volume-field .unity-base-slider__tracker {

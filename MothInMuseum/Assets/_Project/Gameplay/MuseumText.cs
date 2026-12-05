@@ -15,6 +15,8 @@ namespace MothInMuseum.Gameplay
                 ["new"] = ("Новая игра", "New Game"),
                 ["continue"] = ("Продолжить", "Continue"),
                 ["settings"] = ("Настройки", "Settings"),
+                ["restart"] = ("Перезапустить уровень", "Restart Level"),
+                ["restartHint"] = ("R — начать заново", "R — restart level"),
                 ["exit"] = ("Выйти из игры", "Quit Game"),
                 ["language"] = ("Язык", "Language"),
                 ["music"] = ("Музыка", "Music"),
